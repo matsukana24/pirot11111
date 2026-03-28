@@ -1,0 +1,406 @@
+/* static/style.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Josefin+Sans:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #0a0a0a;
+  --text-color: #f8f8f8;
+  --accent-color: #d4af37;
+  --accent-hover-color: #f9e79f;
+  --card-bg-color: #1a1a1a;
+  --border-color: #2a2a2a;
+  --neon-glow: 0 0 10px rgba(212, 175, 55, 0.4);
+
+  --font-serif: "Cinzel", serif;
+  --font-sans: "Josefin Sans", sans-serif;
+  --font-jp: "Noto Sans JP", sans-serif;
+}
+
+/* --- PC側の背景（スマホを目立たせるために少し明るいグレーに） --- */
+body {
+  background-color: #333;
+  font-family: var(--font-jp);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* ＝＝＝ スマホの「端末」そのものを作る ＝＝＝ */
+.app,
+.welcome-container {
+  max-width: 430px;
+  margin: 3vh auto; /* 上下左右の中央付近に配置 */
+  height: 94vh; /* スマホ画面のように高さを固定 */
+  background-color: var(--bg-color);
+
+  /* 白い外枠と角丸を設定！ */
+  border: 6px solid #ffffff;
+  border-radius: 40px;
+
+  overflow: hidden; /* スクロール禁止（.mainで処理） */
+  position: relative;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); /* 端末の影 */
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* スマホ画面内のスクロールバーを見えなくする（よりアプリっぽく） */
+.app::-webkit-scrollbar,
+.welcome-container::-webkit-scrollbar {
+  display: none;
+}
+.app,
+.welcome-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+/* ＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+/* --- Welcome Page (welcome.html) --- */
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+.logo-icon {
+  font-size: 5rem;
+  margin-bottom: 15px;
+  text-shadow: var(--neon-glow);
+}
+.shop-name {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--accent-color);
+  margin-bottom: 15px;
+  text-shadow: var(--neon-glow);
+}
+.message {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: #aaa;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+.start-btn {
+  display: block;
+  width: 80%;
+  padding: 15px;
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 50px;
+  box-shadow: var(--neon-glow);
+  text-decoration: none;
+}
+.start-btn:hover {
+  background-color: var(--accent-color);
+  color: #000;
+}
+
+/* --- Main App Layout (index.html) --- */
+.app {
+  padding-bottom: 0;
+}
+.header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(10, 10, 10, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+  flex-shrink: 0;
+}
+.header h1 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  text-shadow: var(--neon-glow);
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  padding-bottom: 90px; /* カートが重ならないように下部余白 */
+}
+.section-title {
+  font-size: 1.1rem;
+  color: #ddd;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+/* --- Basic Elements --- */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.option-btn {
+  padding: 12px 5px;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  color: #ccc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.option-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+.back-btn,
+.reset-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  color: #888;
+  font-size: 0.9rem;
+}
+.reset-btn {
+  background-color: rgba(212, 175, 55, 0.1);
+  color: var(--accent-color);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* --- Menu Cards --- */
+.rec-card {
+  display: flex;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.menu-card {
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+.menu-name {
+  font-family: var(--font-serif);
+  color: var(--text-color);
+}
+.menu-price {
+  font-family: var(--font-sans);
+  color: var(--accent-color);
+}
+
+/* --- Modal Overlays (Popups) --- */
+.modal-overlay {
+  position: absolute; /* 💡 ここを fixed から absolute に変更します */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  width: 90%;
+  max-width: 360px;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  color: var(--text-color);
+  max-height: 90%;
+  overflow-y: auto;
+}
+.modal-title {
+  font-family: var(--font-serif);
+  color: var(--accent-color);
+  margin-bottom: 15px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+/* --- Cart Bar --- */
+.cart-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(10, 10, 10, 0.95);
+  border-top: 1px solid var(--accent-color);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  /* 丸い枠線の内側にフィットさせる角丸 */
+  border-bottom-left-radius: 34px;
+  border-bottom-right-radius: 34px;
+  flex-shrink: 0;
+}
+.cart-count {
+  background: var(--accent-color);
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-left: 5px;
+  font-family: var(--font-sans);
+}
+.cart-total {
+  color: var(--accent-color);
+  font-weight: bold;
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+}
+
+/* Cart inside Modal */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qty-control button {
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.total-price {
+  color: var(--accent-color);
+  font-family: var(--font-sans);
+}
+.order-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--accent-color);
+  color: #000;
+  font-weight: bold;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  box-shadow: var(--neon-glow);
+}
+.close-btn {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #555;
+  background: transparent;
+  color: #ccc;
+  border-radius: 8px;
+}
+
+/* Item Modal (Popup) Special styles */
+#itemModalContent {
+  text-align: center;
+}
+#itemModalContent img {
+  border: 2px solid var(--border-color);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+#itemModalContent .modal-title {
+  border: none;
+}
+#itemModalContent .menu-price {
+  font-size: 1.6rem;
+}
+/* 「他の人の最近の注文」のタグデザイン */
+.tag-list {
+  display: flex;
+  gap: 10px; /* タグ同士の間隔 */
+  overflow-x: auto; /* 横スクロールを可能にする */
+  padding: 5px 2px;
+  white-space: nowrap; /* 改行を防ぐ */
+  -webkit-overflow-scrolling: touch; /* iOSでのスクロールを滑らかに */
+}
+
+/* スクロールバーを非表示にする（任意） */
+.tag-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tag-popular {
+  display: inline-block;
+  background-color: rgba(212, 175, 55, 0.15); /* アクセント色の薄い背景 */
+  color: var(--accent-color); /* 金色の文字 */
+  border: 1px solid var(--accent-color); /* 金色の枠線 */
+  padding: 6px 14px; /* 内側の余白 */
+  border-radius: 20px; /* 丸み */
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* =======================================================
+   📱 本物のスマホで見た時の設定（レスポンシブ対応）
+   画面幅が480px以下（スマホ）の時だけ、以下の設定が上書きされます
+======================================================= */
+@media (max-width: 480px) {
+  /* 白いダミー枠や余白を消して、画面いっぱいに広げる */
+  .app,
+  .welcome-container {
+    max-width: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    /* vh（固定）ではなく、dvh（動的）を使うことでSafariの上下バーを自動回避！ */
+    height: 100dvh;
+  }
+
+  /* カートバーが一番下にピッタリくっつくように角丸を解除 */
+  .cart-bar {
+    border-radius: 0;
+    /* iPhoneの画面下の横線（ホームインジケーター）に被らないように少し余白を足す */
+    padding-bottom: calc(15px + env(safe-area-inset-bottom));
+  }
+
+  /* メインエリアのスクロールの底上げ */
+  .main {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+}
